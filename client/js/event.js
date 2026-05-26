@@ -60,7 +60,7 @@ function switchEventTab(tab) {
  */
 async function loadMyEvents() {
   try {
-    const token = localStorage.getItem('token');
+    const token = JSON.parse(localStorage.getItem('helpunity_session')) && JSON.parse(localStorage.getItem('helpunity_session')).token;
     if (!token) {
       alert('Please login to view your events');
       return;
@@ -73,10 +73,10 @@ async function loadMyEvents() {
     if (!response.ok) throw new Error('Failed to load events');
 
     const events = await response.json();
-    const currentUser = getCurrentUser();
+    const currentUser = HelpunityUtils.currentUser();
 
     // Filter events where current user is registered
-    myEvents = events.filter(e => e.registeredUsers?.includes(currentUser?._id));
+    myEvents = events.filter(e => e.registeredUsers?.includes(currentUser?.id));
     displayEvents(myEvents);
   } catch (error) {
     console.error('Error loading my events:', error);
@@ -89,7 +89,7 @@ async function loadMyEvents() {
  */
 async function loadSavedEvents() {
   try {
-    const token = localStorage.getItem('token');
+    const token = JSON.parse(localStorage.getItem('helpunity_session')) && JSON.parse(localStorage.getItem('helpunity_session')).token;
     if (!token) {
       alert('Please login to view saved events');
       return;
@@ -142,9 +142,9 @@ function createEventCard(event) {
     ? Math.min(100, (event.registeredVolunteers / event.volunteersNeeded) * 100)
     : 0;
 
-  const currentUser = getCurrentUser();
-  const isRegistered = event.registeredUsers?.includes(currentUser?._id);
-  const isSaved = event.savedByUsers?.includes(currentUser?._id);
+  const currentUser = HelpunityUtils.currentUser();
+  const isRegistered = event.registeredUsers?.includes(currentUser?.id);
+  const isSaved = event.savedByUsers?.includes(currentUser?.id);
 
   card.innerHTML = `
     <div class="event-image">
@@ -206,7 +206,7 @@ function createEventCard(event) {
  */
 async function toggleEventRegistration(eventId, isRegistered) {
   try {
-    const token = localStorage.getItem('token');
+    const token = JSON.parse(localStorage.getItem('helpunity_session')) && JSON.parse(localStorage.getItem('helpunity_session')).token;
     if (!token) {
       alert('Please login to register for events');
       return;
@@ -242,7 +242,7 @@ async function toggleEventRegistration(eventId, isRegistered) {
  */
 async function toggleSaveEvent(eventId, isSaved) {
   try {
-    const token = localStorage.getItem('token');
+    const token = JSON.parse(localStorage.getItem('helpunity_session')) && JSON.parse(localStorage.getItem('helpunity_session')).token;
     if (!token) {
       alert('Please login to save events');
       return;
@@ -309,13 +309,6 @@ function showNotification(message) {
   }, 3000);
 }
 
-/**
- * Get current logged-in user
- */
-function getCurrentUser() {
-  const userStr = localStorage.getItem('user');
-  return userStr ? JSON.parse(userStr) : null;
-}
 
 /**
  * Initialize event page

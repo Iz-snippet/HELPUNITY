@@ -36,12 +36,14 @@ const requestSchema = new mongoose.Schema(
       default: "Pending"
     },
     ngoId: {
-      type: String,
-      default: ""
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "NGO",
+      default: null
     },
     volunteerId: {
-      type: String,
-      default: ""
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      default: null
     }
   },
   {

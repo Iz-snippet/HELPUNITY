@@ -10,7 +10,8 @@ let allDonations = [];
  */
 async function loadDonations() {
   try {
-    const token = localStorage.getItem('token');
+    const session = JSON.parse(localStorage.getItem('helpunity_session'));
+    const token = session ? session.token : null;
     if (!token) {
       alert('Please login as admin');
       return;
@@ -47,7 +48,8 @@ async function loadDonations() {
  */
 async function loadDonationStats() {
   try {
-    const token = localStorage.getItem('token');
+    const session = JSON.parse(localStorage.getItem('helpunity_session'));
+    const token = session ? session.token : null;
     const response = await fetch('/api/admin/donations/stats/summary', {
       headers: { 'Authorization': `Bearer ${token}` }
     });
@@ -112,7 +114,8 @@ function displayDonations(donations) {
  */
 async function openApprovalModal(donationId) {
   try {
-    const token = localStorage.getItem('token');
+    const session = JSON.parse(localStorage.getItem('helpunity_session'));
+    const token = session ? session.token : null;
     const response = await fetch(`/api/admin/donations/${donationId}`, {
       headers: { 'Authorization': `Bearer ${token}` }
     });
@@ -186,7 +189,8 @@ async function openApprovalModal(donationId) {
  */
 async function approveDonation(donationId) {
   try {
-    const token = localStorage.getItem('token');
+    const session = JSON.parse(localStorage.getItem('helpunity_session'));
+    const token = session ? session.token : null;
     const notes = document.getElementById('approvalNotes')?.value || '';
 
     const response = await fetch(`/api/admin/donations/${donationId}/approve`, {
@@ -224,7 +228,8 @@ function openRejectModal(donationId) {
  */
 async function rejectDonation(donationId, reason) {
   try {
-    const token = localStorage.getItem('token');
+    const session = JSON.parse(localStorage.getItem('helpunity_session'));
+    const token = session ? session.token : null;
 
     const response = await fetch(`/api/admin/donations/${donationId}/reject`, {
       method: 'PUT',
@@ -251,7 +256,8 @@ async function rejectDonation(donationId, reason) {
  */
 async function openAssignmentModal(donationId) {
   try {
-    const token = localStorage.getItem('token');
+    const session = JSON.parse(localStorage.getItem('helpunity_session'));
+    const token = session ? session.token : null;
     const response = await fetch(`/api/admin/donations/${donationId}`, {
       headers: { 'Authorization': `Bearer ${token}` }
     });
@@ -335,7 +341,8 @@ async function openAssignmentModal(donationId) {
  */
 async function submitAssignments(donationId) {
   try {
-    const token = localStorage.getItem('token');
+    const session = JSON.parse(localStorage.getItem('helpunity_session'));
+    const token = session ? session.token : null;
     const volunteerId = document.getElementById('volunteerSelect')?.value;
     const ngoId = document.getElementById('ngoSelect')?.value;
     const status = document.getElementById('statusSelect')?.value;
