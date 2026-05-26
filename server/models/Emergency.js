@@ -36,12 +36,14 @@ const emergencySchema = new mongoose.Schema(
       default: "High"
     },
     ngoId: {
-      type: String,
-      default: ""
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "NGO",
+      default: null
     },
     volunteerId: {
-      type: String,
-      default: ""
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      default: null
     }
   },
   {

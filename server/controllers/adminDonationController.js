@@ -245,7 +245,7 @@ const assignNGO = async (req, res, next) => {
     await donation.save();
 
     // Notify NGO
-    const ngoUsers = await User.find({ _id: ngo.adminId });
+    const ngoUsers = await User.find({ _id: ngo.ownerUserId });
     for (let user of ngoUsers) {
       await Notification.create({
         userId: user._id,

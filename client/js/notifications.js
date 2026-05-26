@@ -51,7 +51,8 @@ let currentFilter = 'all';
  */
 async function loadNotifications() {
   try {
-    const token = localStorage.getItem('token');
+    const session = JSON.parse(localStorage.getItem('helpunity_session'));
+    const token = session ? session.token : null;
     if (!token) return;
 
     const response = await fetch('/api/notifications', {
@@ -232,7 +233,8 @@ function filterNotifications(filter) {
  */
 async function markNotificationAsRead(notificationId) {
   try {
-    const token = localStorage.getItem('token');
+    const session = JSON.parse(localStorage.getItem('helpunity_session'));
+    const token = session ? session.token : null;
     if (!token) return;
 
     await fetch(`/api/notifications/${notificationId}/read`, {
@@ -251,7 +253,8 @@ async function markNotificationAsRead(notificationId) {
  */
 async function markAllAsRead() {
   try {
-    const token = localStorage.getItem('token');
+    const session = JSON.parse(localStorage.getItem('helpunity_session'));
+    const token = session ? session.token : null;
     if (!token) return;
 
     await fetch('/api/notifications/read/all', {
@@ -272,7 +275,8 @@ async function deleteNotification(notificationId, event) {
   event.stopPropagation();
 
   try {
-    const token = localStorage.getItem('token');
+    const session = JSON.parse(localStorage.getItem('helpunity_session'));
+    const token = session ? session.token : null;
     if (!token) return;
 
     await fetch(`/api/notifications/${notificationId}`, {
@@ -299,7 +303,8 @@ function navigateToAction(url, event) {
  */
 async function getUnreadCount() {
   try {
-    const token = localStorage.getItem('token');
+    const session = JSON.parse(localStorage.getItem('helpunity_session'));
+    const token = session ? session.token : null;
     if (!token) return 0;
 
     const response = await fetch('/api/notifications/unread/count', {

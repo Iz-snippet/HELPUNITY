@@ -48,6 +48,7 @@ app.use("/api/ngos", require("./routes/ngoRoutes"));
 app.use("/api/volunteers", require("./routes/volunteerRoutes"));
 app.use("/api/admin", require("./routes/adminRoutes"));
 app.use("/api/admin/donations", require("./routes/adminDonationRoutes"));
+app.use("/api/requests", require("./routes/requestRoutes"));
 
 // Serve Frontend client statically
 app.use(express.static(path.join(__dirname, "..", "client")));

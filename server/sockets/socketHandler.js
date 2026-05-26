@@ -63,6 +63,7 @@ const broadcastNotification = (notification) => {
 
 module.exports = {
   init,
+  get io() { return io; },
   broadcastEmergency,
   broadcastDonation,
   broadcastVolunteerUpdate,
