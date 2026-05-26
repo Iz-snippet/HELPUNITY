@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Helpunity | Humanitarian Coordination</title>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header"><nav class="nav"><a class="brand" href="index.html"><span class="brand-mark">H</span><span>Helpunity</span></a><div id="navLinks" class="nav-links"></div></nav></header>
+  <main class="layout">
+    <section class="hero">
+      <div>
+        <h1>Helpunity</h1>
+        <p class="lead">A local-first humanitarian coordination platform for donations, NGOs, volunteers, community requests, and emergency response. It simulates smart matching, hunger intelligence, contribution tracking, and impact analytics entirely in the browser.</p>
+        <div class="toolbar"><a class="btn" href="register.html">Join the network</a><a class="ghost-btn" href="emergency.html">Raise SOS</a><button id="loadDemoBtn" class="ghost-btn" type="button">Load Demo Data</button></div>
+      </div>
+      <div class="hero-art" aria-label="Humanitarian coordination visual"></div>
+    </section>
+    <section class="section"><div class="section-head"><h2>Live Impact</h2><p class="muted">Calculated from LocalStorage records.</p></div><div id="landingMetrics" class="grid grid-3"></div></section>
+    <section class="section grid grid-3">
+      <article class="card"><h3>Mission</h3><p class="muted">Move surplus supplies to communities with urgent needs through transparent coordination.</p></article>
+      <article class="card"><h3>Emergency Banner</h3><p>High-priority SOS alerts always rank above regular requests and trigger rapid assignment.</p><a class="ghost-btn" href="emergency.html">Open response center</a></article>
+      <article class="card"><h3>NGO Highlights</h3><p class="muted">Verified NGOs receive category-aware matches based on region, specialization, urgency, and priority score.</p></article>
+    </section>
+    <section class="section grid grid-2">
+      <div class="card"><h2>Testimonials</h2><p>“Helpunity helped us see food, medicine, and shelter needs in one place before dispatch.”</p><p class="muted">- Community coordinator</p></div>
+      <div class="card"><h2>Success Story</h2><p>Riverside Camp flood response connected emergency supplies with an NGO and available volunteer in minutes.</p></div>
+    </section>
+    <section class="section grid grid-2">
+      <div><div class="section-head"><h2>Hunger Intelligence</h2></div><div id="priorityTable" class="table-panel"></div></div>
+      <div><div class="section-head"><h2>Recent Activity</h2></div><div id="recentActivity" class="activity-list"></div></div>
+    </section>
+    <footer class="footer">
+      <div class="footer-grid">
+        <div>
+          <h3>Helpunity</h3>
+          <p>Humanitarian coordination for donations, NGOs, volunteers, communities, and emergency response. Built local-first for transparent social impact simulation.</p>
+          <div class="social-row"><span>f</span><span>in</span><span>x</span><span>yt</span></div>
+        </div>
+        <div>
+          <h3>Platform</h3>
+          <a href="donation.html">Donate supplies</a>
+          <a href="requests.html">Community requests</a>
+          <a href="emergency.html">Emergency response</a>
+          <a href="analytics.html">Impact analytics</a>
+        </div>
+        <div>
+          <h3>Trust</h3>
+          <a href="ngo.html">NGO coordination</a>
+          <a href="leaderboard.html">Contribution ranking</a>
+          <a href="admin.html">Admin moderation</a>
+          <a href="settings.html">Data controls</a>
+        </div>
+        <div>
+          <h3>Newsletter</h3>
+          <p>Stay aligned with local impact updates and relief coordination stories.</p>
+          <div class="newsletter"><input aria-label="Email address" placeholder="Email address"><button class="btn" type="button">Join</button></div>
+        </div>
+      </div>
+    </footer>
+  </main>
+  <script src="js/data.js"></script><script src="js/utils.js"></script><script src="js/notifications.js"></script><script src="js/priorityEngine.js"></script><script src="js/matchingEngine.js"></script><script src="js/auth.js"></script><script src="js/dashboard.js"></script>
+<script src="js/tutorial.js"></script><script src="js/assistant.js"></script></body>
+</html>

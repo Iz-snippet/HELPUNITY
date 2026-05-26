@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Help Center | Helpunity</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header"><nav class="nav"><a class="brand" href="index.html"><span class="brand-mark">H</span><span>Helpunity</span></a><div id="navLinks" class="nav-links"></div></nav></header>
+  <main class="layout">
+    <section class="page-title">
+      <div><h1>Help Center</h1><p class="muted">Search tutorials, FAQs, troubleshooting, and step-by-step guides for Helpunity.</p></div>
+      <button id="restartTour" class="btn" type="button">Restart Tutorial</button>
+    </section>
+    <section class="help-grid">
+      <aside class="help-sidebar form-panel">
+        <label class="field">Search help<input id="helpSearch" placeholder="Search donation, emergency, matching"></label>
+        <label class="field">Category<select id="helpCategory"><option value="">All categories</option><option>Getting Started</option><option>Donations</option><option>NGO</option><option>Volunteer</option><option>Emergency</option><option>Analytics</option><option>Matching</option><option>Troubleshooting</option></select></label>
+        <div class="form-actions"><button class="ghost-btn" type="button" onclick="HelpunityAssistant.open()">Ask Assistant</button><button class="ghost-btn" type="button" onclick="HelpunityData.loadDemoData();HelpunityNotify.toast('Demo data loaded.','ok')">Load Demo Data</button></div>
+      </aside>
+      <div>
+        <section class="grid grid-2">
+          <div class="help-video"><div><strong>Video Guide Placeholder</strong><br><span>Platform overview and role walkthrough</span></div></div>
+          <div class="help-video"><div><strong>Workflow Demo Placeholder</strong><br><span>Donation to delivery simulation</span></div></div>
+        </section>
+        <section class="section"><div id="helpResults" class="help-list"></div></section>
+        <section class="section grid grid-3">
+          <article class="card"><h3>Step 1</h3><p class="muted">Register or load demo data to explore role-based features.</p></article>
+          <article class="card"><h3>Step 2</h3><p class="muted">Add donations, requests, or SOS alerts to generate matches.</p></article>
+          <article class="card"><h3>Step 3</h3><p class="muted">Use dashboards and analytics to track coordination and impact.</p></article>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script src="js/data.js"></script><script src="js/utils.js"></script><script src="js/notifications.js"></script><script src="js/tutorial.js"></script><script src="js/assistant.js"></script><script src="js/helpcenter.js"></script>
+</body>
+</html>

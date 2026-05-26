@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donation Management | Helpunity Admin</title>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .admin-header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: var(--white);
+      padding: 3rem 2rem;
+      border-radius: var(--radius-xl);
+      margin-bottom: 2rem;
+    }
+
+    .admin-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: var(--white);
+      padding: 1.5rem;
+      border-radius: var(--radius-lg);
+      border-left: 4px solid var(--gold);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      color: var(--gray-600);
+      font-size: 0.9rem;
+    }
+
+    .filter-bar {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: var(--radius-lg);
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      align-items: end;
+    }
+
+    .donations-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .donations-table thead {
+      background: var(--primary-dark);
+      color: var(--white);
+    }
+
+    .donations-table th {
+      padding: 1rem;
+      text-align: left;
+      font-weight: 600;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .donations-table td {
+      padding: 1rem;
+      border-bottom: 1px solid var(--gray-200);
+    }
+
+    .donations-table tbody tr:hover {
+      background: var(--gray-100);
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-full);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .status-pending {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .status-approved {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .status-rejected {
+      background: #fee2e2;
+      color: #7f1d1d;
+    }
+
+    .status-in-progress {
+      background: #bfdbfe;
+      color: #1e40af;
+    }
+
+    .status-completed {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .action-btn {
+      padding: 0.5rem 1rem;
+      font-size: 0.85rem;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: var(--transition);
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .action-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .action-btn-secondary {
+      background: var(--gold);
+    }
+
+    .action-btn-secondary:hover {
+      background: var(--gold-dark);
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: var(--radius-xl);
+      max-width: 600px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 1rem;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: var(--gray-800);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border: 2px solid var(--gray-300);
+      border-radius: var(--radius-lg);
+      font-family: inherit;
+      transition: var(--transition);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(44, 90, 160, 0.1);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .btn-group button {
+      flex: 1;
+    }
+
+    .table-responsive {
+      overflow-x: auto;
+    }
+
+    @media (max-width: 768px) {
+      .donations-table {
+        font-size: 0.9rem;
+      }
+
+      .donations-table th,
+      .donations-table td {
+        padding: 0.75rem;
+      }
+
+      .action-buttons {
+        flex-direction: column;
+      }
+
+      .filter-bar {
+        grid-template-columns: 1fr;
+      }
+
+      .admin-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">H</span>
+        <span>Helpunity</span>
+      </a>
+      <div id="navLinks" class="nav-links"></div>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <div class="admin-header">
+      <h1>Donation Management System</h1>
+      <p class="lead" style="color: rgba(255, 255, 255, 0.9); margin-bottom: 0;">Manage, approve, and track donations across the platform</p>
+    </div>
+
+    <!-- Statistics -->
+    <div class="admin-stats">
+      <div class="stat-card">
+        <div class="stat-value" id="totalDonations">0</div>
+        <div class="stat-label">Total Donations</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="pendingApprovals">0</div>
+        <div class="stat-label">Pending Approval</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="approvedDonations">0</div>
+        <div class="stat-label">Approved</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="rejectedDonations">0</div>
+        <div class="stat-label">Rejected</div>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-bar">
+      <div class="form-group" style="margin-bottom: 0;">
+        <label>Approval Status</label>
+        <select id="approvalStatusFilter" onchange="loadDonations()">
+          <option value="">All Status</option>
+          <option value="Pending Approval">Pending Approval</option>
+          <option value="Approved">Approved</option>
+          <option value="Rejected">Rejected</option>
+        </select>
+      </div>
+      <div class="form-group" style="margin-bottom: 0;">
+        <label>Delivery Status</label>
+        <select id="deliveryStatusFilter" onchange="loadDonations()">
+          <option value="">All Status</option>
+          <option value="Pending Approval">Pending Approval</option>
+          <option value="Volunteer Assigned">Volunteer Assigned</option>
+          <option value="Pickup In Progress">Pickup In Progress</option>
+          <option value="Delivered">Delivered</option>
+          <option value="Completed">Completed</option>
+        </select>
+      </div>
+      <div class="form-group" style="margin-bottom: 0;">
+        <label>Region</label>
+        <select id="regionFilter" onchange="loadDonations()">
+          <option value="">All Regions</option>
+          <option value="Central Colony">Central Colony</option>
+          <option value="North District">North District</option>
+          <option value="South Zone">South Zone</option>
+          <option value="East Area">East Area</option>
+          <option value="West Side">West Side</option>
+        </select>
+      </div>
+      <button class="btn" onclick="loadDonations()">Apply Filters</button>
+    </div>
+
+    <!-- Donations Table -->
+    <div class="table-responsive">
+      <table class="donations-table">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Donor</th>
+            <th>Region</th>
+            <th>Approval</th>
+            <th>Delivery</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="donationsTableBody">
+          <tr>
+            <td colspan="6" style="text-align: center; padding: 2rem;">Loading...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Approval Modal -->
+  <div id="approvalModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Review Donation</h2>
+      </div>
+      <div id="approvalContent"></div>
+    </div>
+  </div>
+
+  <!-- Assignment Modal -->
+  <div id="assignmentModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Assign Resources</h2>
+      </div>
+      <div id="assignmentContent"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <h3>Helpunity Admin</h3>
+        <p>Professional donation management and coordination system</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <a href="admin.html">Admin Dashboard</a>
+        <a href="analytics.html">Analytics</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 Helpunity. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/auth.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/adminDonation.js"></script>
+</body>
+</html>
